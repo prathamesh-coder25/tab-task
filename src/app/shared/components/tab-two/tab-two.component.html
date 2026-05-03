@@ -1,0 +1,29 @@
+
+<div class="container">
+    <div class="header-title text-center text-white py-1 mb-3">
+        <h1 class="m-0"><strong>Task 2</strong></h1>
+    </div>
+    <ul class="nav nav-pills">
+        <li
+        *ngFor="let tab of CarArr" class="nav-item">
+            <a href="javascript:;"
+            [ngClass]="{
+                active : selectedCar.toLowerCase().includes(tab.CarName)
+            }" class="nav-link"
+            (click)="onTabChange(tab.CarName)">
+                {{tab.CarTitle}}
+            </a>
+        </li>
+    </ul>
+    <hr>
+
+    <div class="card">
+        <ng-container *ngFor="let tab of CarArr">
+            <div 
+            class="card-body"
+            [innerHTML]="tab.CarContent"
+            *ngIf="selectedCar.toLowerCase().includes(tab.CarName)"></div>
+        </ng-container>
+    </div>
+</div>
+<hr>

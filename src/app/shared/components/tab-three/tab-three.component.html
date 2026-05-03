@@ -1,0 +1,31 @@
+
+<div class="container">
+    <div class="header-title text-center text-white py-1 mb-3">
+        <h1 class="m-0"><strong>Task 3 ngswitch / ngFor</strong></h1>
+    </div>
+        <ul class="nav nav-pills mb-3">
+      <li class="nav-item" *ngFor="let skill of skills">
+        <a href="javascript:;"
+           class="nav-link"
+            [class.active]="selectedSkill1 === skill.id"
+           (click)="onTabChange(skill.id)">
+          {{ skill.name }}
+        </a>
+      </li>
+    </ul>
+
+<hr>
+    <div class="tab-content" [ngSwitch]="selectedSkill1">
+
+      <div class="card" *ngFor="let skill of skills">
+        <div class="card-body" *ngSwitchCase="skill.id">
+          <strong>{{ skill.name }} :-</strong>
+          {{ skill.content }}
+        </div>
+      </div>
+
+    </div>
+
+
+</div>
+<hr>

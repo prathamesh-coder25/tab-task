@@ -1,0 +1,65 @@
+<div class="container">
+    <div class="header-title text-center text-white py-1 mb-3">
+        <h1 class="m-0"><strong>Task 4 ngSwitch</strong></h1>
+    </div>
+    <ul class="nav nav-pills">
+
+    <li class="nav-item">
+        <a href="javascript:;"
+           [class.active]="selectedFramework === 'Angular'"
+        class="nav-link"
+         (click)="onTabChange('Angular')">Angular</a>
+    </li>
+
+     <li class="nav-item">
+        <a href="javascript:;"
+              [class.active]="selectedFramework === 'Typescript'"
+
+         class="nav-link"
+         (click)="onTabChange('Typescript')">Typescript</a>
+    </li>
+
+     <li class="nav-item">
+        <a href="javascript:;" 
+     [class.active]="selectedFramework === 'Javascript'"
+         class="nav-link"
+         (click)="onTabChange('Javascript')">Javascript</a>
+    </li>
+
+     <li class="nav-item">
+        <a href="javascript:;" 
+     [class.active]="selectedFramework === 'SASS'"
+         class="nav-link"
+         (click)="onTabChange('SASS')">SASS</a>
+    </li>
+</ul>
+
+<hr>
+
+<ng-container [ngSwitch]="selectedFramework">
+    
+    <p
+    *ngSwitchCase="'Angular'" class="alert alert-info">
+        <strong>Angular</strong> Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+         Repudiandae magni eum, nam reprehenderit omnis molestias aliquid cum! Delectus, molestias aliquid.
+    </p>
+
+    <p 
+    *ngSwitchCase="'Typescript'" class="alert alert-info">
+        <strong>Typescript</strong> Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+         Repudiandae magni eum, nam reprehenderit omnis molestias aliquid cum! Delectus, molestias aliquid.
+    </p>
+    
+    <p
+     *ngSwitchCase="'Javascript'" class="alert alert-info">
+        <strong>Javascript</strong> Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+         Repudiandae magni eum, nam reprehenderit omnis molestias aliquid cum! Delectus, molestias aliquid.
+    </p>
+
+    <p
+    *ngSwitchCase="'SASS'" class="alert alert-info">
+        <strong>SASS</strong> Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+         Repudiandae magni eum, nam reprehenderit omnis molestias aliquid cum! Delectus, molestias aliquid.
+    </p>
+</ng-container>
+</div>
